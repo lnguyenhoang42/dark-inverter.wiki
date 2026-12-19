@@ -17,7 +17,7 @@ The issue tracker also has a short guide issue: [How to report an issue: bug rep
 
 A helpful report usually has:
 
-- **Extension version** (shown in Options → Updates or the browser extensions page, e.g. `2.3.0`).
+- **Extension version** (shown in Options → Updates or the browser extensions page, e.g. `2.3.1`).
 - **Browser and version** (Brave / Chrome / Edge, version number).
 - **Exact page URL or site rule pattern**, for example `https://example.com/docs/article` or `example.com/docs/*`. If the page is private, a minimal public demo page is even better.
 - **Which feature is affected:** Dynamic, Invert, Light, Clarity/contrast, Smart Icon inversion, element picker/override, import/export, Options UI, updates, etc.

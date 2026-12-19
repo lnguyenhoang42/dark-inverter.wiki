@@ -73,4 +73,4 @@ Pre-release versions are published as GitHub pre-releases. GitHub's “latest re
 
 - The extension only **notifies** you. It never downloads, replaces, or runs an update by itself.
 - Checking contacts GitHub's API: `https://api.github.com/repos/lnguyenhoang42/dark-inverter/releases/latest`. No page content, browsing addresses, or settings are sent.
-- Update checks and Dynamic-mode fetch proxies are the only network requests the extension makes; see [Backup and Privacy](Backup-and-Privacy).
+- Update checks and Dynamic-mode cross-origin stylesheet/icon fetches are the only network requests the extension makes; see [Backup and Privacy](Backup-and-Privacy).

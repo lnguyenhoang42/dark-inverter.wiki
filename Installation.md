@@ -31,7 +31,7 @@ Dark Inverter is installed as an **unpacked Manifest V3 extension** in Brave or 
 3. Click the **Reload** button on the Dark Inverter card.
 4. Reload any open tabs so the new content scripts apply.
 
-Saved sites, folders, overrides, and settings are preserved across updates. Version 2.3.0 automatically migrates older storage to the v3 format.
+Saved sites, folders, overrides, and settings are preserved across updates. Version 2.3.0 and later automatically migrate older storage to the v3 format.
 
 ## Permissions explained
 

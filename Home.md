@@ -24,7 +24,7 @@ The first time you use a site, the popup shows a toggle for that site. Once enab
 | [Modes and Clarity](Modes-and-Clarity) | Dynamic vs. Invert vs. Light, skip-if-themed, contrast guard, slider, Smart Icons |
 | [Element Picker and Overrides](Element-Picker-and-Overrides) | Fix individual elements, nested Shadow DOM selectors, manage overrides |
 | [Problems and Updates](Problems-and-Updates) | Read the Problems log, what Info entries mean, optional update checks |
-| [Backup and Privacy](Backup-and-Privacy) | Export/import settings, network use, privacy, and the testing bridge |
+| [Backup and Privacy](Backup-and-Privacy) | Export/import settings, network use, and privacy |
 | [Troubleshooting](Troubleshooting) | Common questions and fixes |
 | [Reporting Issues](Reporting-Issues) | What to include in a bug report and how to collect diagnostics |
 

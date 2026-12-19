@@ -64,8 +64,8 @@ The contrast guard finds text, links, and inputs that would be hard to read afte
 
 ## Smart icon inversion (experimental)
 
-In Dynamic mode, small dark monochrome icons, sprites, and logos can become invisible on a dark background. Smart Icon inversion samples small images (at most 64×64 pixels or thin lines up to 8 px) and inverts dark monochrome glyphs; photos, avatars, and colorful logos are left unchanged.
+In Dynamic mode, small dark monochrome icons, sprites, and logos can become invisible on a dark background. Smart Icon inversion samples small images (at most 64×64 pixels or thin lines up to 8 px) and inverts dark monochrome glyphs; photos, avatars, and colorful logos are left unchanged. Images must have loaded on the page (broken or blocked images are skipped); loaded same-origin and CORS-enabled cross-origin images are sampled in-page without any extra request.
 
 This feature is **on by default**. Turn it off in **Options → Settings → Smart icon inversion (experimental)** if it misclassifies an icon. You can always override an individual element with the picker.
 
-If an icon image cannot be sampled (for example a cross-origin request fails), the extension leaves the icon in its original colors and records an **Info** entry in Problems (`image-fetch-failed`). No action is needed; see [Problems and Updates](Problems-and-Updates).
+If an icon image cannot be sampled (for example the image is not readable locally and its cross-origin fetch fails or is blocked), the extension leaves the icon in its original colors and records an **Info** entry in Problems (`image-fetch-failed`). No action is needed; see [Problems and Updates](Problems-and-Updates).
