@@ -11,7 +11,9 @@ Everything you save for a site lives in **Options → Library**. Open Options fr
   - **Unmatched overrides** — element overrides saved for an origin or pattern that has no matching saved site.
   - The rail legend explains the status dots (**no problems** vs **! needs a look**); the **Problems** tab shows the full list.
 - **Folder actions** — select a folder in the rail to show **Rename folder**, move up/down (`↑` / `↓`), and **Delete folder**.
+  - On desktop, drag a folder by the grip that appears on hover at the left of its row to reorder it.
   - Deleting a folder **never deletes the sites inside it**; they become Uncategorised.
+  - Options remembers the last selected view or folder. If a remembered folder was deleted, Options falls back to **All sites**.
 - **Search sites…** — filters the visible list by site pattern, tag, folder, override origin, or override selector.
 - **List / Cards** — switches the site list layout. **List** (default) is compact, one row per site; **Cards** gives more room to tags and overrides. Your choice is remembered.
 - **Add site** — the form at the top adds a new site rule.
@@ -58,8 +60,9 @@ Deleting a site keeps its element overrides under **Unmatched overrides** so the
 ## Folders, tags, and drag-and-drop
 
 - **Create a folder:** click **+** next to **Folders** in the rail, type a name, and press **Create** (or Enter).
-- **Move a site with the mouse:** drag a site card by its handle onto a folder in the rail, or onto **Uncategorised**. The target highlights while you drag. Dropping onto the folder the site is already in is rejected.
-- **Move a site with the keyboard or touch:** click **Move…** on the card, choose a folder in the form, and press **Move**.
+- **Reorder folders:** on desktop, drag a folder by the grip that appears on hover at the left of its rail row and drop it above or below another folder. Use the folder `↑` / `↓` actions for keyboard or touch; on narrow screens the rail becomes the folder dropdown.
+- **Move a site with the mouse:** hover a site row/card to reveal its left-side drag handle, then drag it onto a folder in the rail or onto **Uncategorised**. The target highlights while you drag. Dropping onto the folder the site is already in is rejected.
+- **Move a site with the keyboard or touch:** click **Move…** on the card, choose a folder in the form, and press **Move**. Native drag-and-drop is not available on touch screens.
 - **Tags** are free-form labels; they do not change whether a site matches, only how you organise and filter it.
 
 Site-level changes record a `changedAt` time used by **Recently changed**.
