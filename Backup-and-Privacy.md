@@ -7,8 +7,8 @@ Dark Inverter keeps your settings local to the browser and only makes network re
 Go to **Options → Settings → Backup & share** and press **Export…**. The browser downloads `dark-inverter-settings.json` containing:
 
 - `folders` — folder names and order;
-- `darkSites` — every saved site rule: pattern, mode, tags, folder, excludes, skip-if-themed (`detect`), and per-site clarity override;
-- `overrides` — element overrides grouped by page origin (selector, action, enabled flag, tag).
+- `darkSites` — every saved site rule: pattern, Include patterns (`includes`), mode, tags, folder, excludes, skip-if-themed (`detect`), and per-site clarity override;
+- `overrides` — element overrides grouped by scope key (`selector`, `action`, `enabled` flag, and optional `tag`/`excludes` exceptions);
 
 The file also carries a format marker, schema version, and export timestamp. **Preferences are not included:** global contrast guard, Smart icon inversion, update preferences, health/problem logs, update logs/caches, and override status are left out.
 

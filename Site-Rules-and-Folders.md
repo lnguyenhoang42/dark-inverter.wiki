@@ -14,7 +14,7 @@ Everything you save for a site lives in **Options → Library**. Open Options fr
   - On desktop, drag a folder by the grip that appears on hover at the left of its row to reorder it.
   - Deleting a folder **never deletes the sites inside it**; they become Uncategorised.
   - Options remembers the last selected view or folder. If a remembered folder was deleted, Options falls back to **All sites**.
-- **Search sites…** — filters the visible list by site pattern, tag, folder, override origin, or override selector.
+- **Search sites…** — filters the visible list by site pattern (including Include patterns), tag, folder, override origin, or override selector.
 - **List / Cards** — switches the site list layout. **List** (default) is compact, one row per site; **Cards** gives more room to tags and overrides. Your choice is remembered.
 - **Add site** — the form at the top adds a new site rule.
 - **Tag chips** — filter the visible sites by tag. The **All** chip clears the filter.
@@ -29,8 +29,9 @@ Fill in the form and press **Add site**:
 | **Site pattern** | A domain, URL, or wildcard pattern (see below). |
 | **Folder** | Where to organise the site. Optional. |
 | **Theme mode** | `Dynamic`, `Invert`, or `Light`. |
-| **Tags** | Comma-separated labels used to filter in the Library (for example `docs, reading`). |
-| **Exclude** | Comma-separated patterns that keep matching pages out of this rule. |
+| **Tags** | Labels used to filter in the Library (for example `docs`, `reading`). Type one and press `Enter` or comma to add it as a chip, or paste a comma-separated list; click `×` to remove a chip. |
+| **Include** | Optional extra patterns or subdomains covered by the same rule (for example `docs.google.com`, `translate.google.com`, or `*.google.com/path/*`). Add each as a chip, or click `×` to remove it. |
+| **Exclude** | Patterns that keep matching pages out of the whole rule (primary and Include patterns). Add each as a chip. |
 
 ### Pattern examples
 
@@ -45,13 +46,16 @@ Fill in the form and press **Add site**:
 | `http://192.168.1.10:8080` | A specific host and port. |
 
 - The pattern editor accepts full URLs and normalizes them; patterns can be validated in Options and the popup uses the same matcher.
-- **Exclude** supports paths (`/private/*`, `/admin/*`), subdomains (`admin.example.com`), query parameters (`?param=val`), and hash fragments (`#hash`). Excluded pages are left untouched by that rule.
+- **Include** adds other patterns or subdomains to the same saved rule. For example, save `https://drive.google.com` as the main pattern and add `docs.google.com` and `translate.google.com` under **Include**: one card covers all three with the same mode, skip-if-themed toggle, clarity override, and **Exclude** list. Up to 20 Include patterns are allowed per rule.
+- **Include** and **Exclude** values use chips: type one and press `Enter` or comma to add it (pasted comma-separated lists split into chips), and click `×` to remove one.
+- **Exclude** supports paths (`/private/*`, `/admin/*`), subdomains (`admin.example.com`), wildcard subdomains (`*.example.com`), query parameters (`?param=val`), and hash fragments (`#hash`). Excluded pages are left untouched by that rule.
+- **Hidden `https://` in Library:** if a saved pattern starts with `https://`, Library cards, Include chips, and unmatched override keys display it without the scheme to keep the row compact. The stored pattern is unchanged: edit fields show the full URL, exports keep it, and selecting and copying the displayed text still copies the full `https://…` value. Patterns saved without a scheme still match both `http://` and `https://`.
 
 ### Editing a site
 
 Click **Edit** on a site card (or click **Open** to visit the site, **Move…** to change folder, **Delete** to remove the rule). The editor lets you change:
 
-- pattern, tags, folder, mode, and excludes;
+- pattern, tags, Include patterns, folder, mode, and excludes;
 - **Clarity for this site** — **Global** (use the Settings default), **Off**, **AA**, **AAA**, or drag the slider for a custom ratio. It uses the same segmented presets, slider, readout, and AA/AAA marks as Settings → Contrast guard;
 - **Leave the page unchanged if it already has this theme** (equivalent to the popup's **Skip if already dark/light** toggle).
 
@@ -69,4 +73,4 @@ Site-level changes record a `changedAt` time used by **Recently changed**.
 
 ## Site cards at a glance
 
-Each card shows the site pattern, mode badge, per-site clarity badge (if set), **Always apply** badge when skipping is off, problem badges (`! N problems`), and a status dot. Its actions are **Open**, **Edit**, **Move…**, and **Delete**. The switch on the card is **Skip if already themed** (its knob carries a skip icon): on means leave pages unchanged when they already match the target theme; off forces the theme and shows **Always apply**. If the site has overrides, a collapsible pill shows the count (`View N overrides` / `Hide N overrides` in List layout) and how many are not working; expand it to manage them. See [Element Picker and Overrides](Element-Picker-and-Overrides).
+Each card shows the site pattern, mode badge, per-site clarity badge (if set), **Always apply** badge when skipping is off, problem badges (`! N problems`), and a status dot. Below the main row, Include patterns appear as **also** chips, tags as tag chips, and exclusions as **except** chips. A leading `https://` on the main pattern and Include chips is visually hidden without changing the stored value. Its actions are **Open**, **Edit**, **Move…**, and **Delete**. The switch on the card is **Skip if already themed** (its knob carries a skip icon): on means leave pages unchanged when they already match the target theme; off forces the theme and shows **Always apply**. If the site has overrides, a collapsible pill shows the count (`View N overrides` / `Hide N overrides` in List layout) and how many are not working; expand it to manage them. See [Element Picker and Overrides](Element-Picker-and-Overrides).

@@ -35,7 +35,7 @@ Selectors are limited to 512 characters. If the picker cannot build a unique sel
 
 Overrides are stored under a **scope** key — by default the page origin (for example `https://example.com`), not a saved site-rule pattern. A saved site rule still decides whether the page is themed at all.
 
-- If a saved site rule covers that origin, the overrides appear under that site card in **Options → Library**.
+- If a saved site rule covers that origin (including through one of its **Include** patterns), the overrides appear under that site card in **Options → Library**.
 - If no saved site covers it (for example you deleted the site rule, or only picked on a new origin), the overrides stay under **Unmatched overrides** in the rail and in **Options → Problems**, so they are not lost. From there you can **Add as site** / **Add as sites**, open the origin, or remove them.
 - Deleting a site rule never deletes its overrides; they move to **Unmatched overrides**.
 - Each override can be given its own scope pattern and exceptions in Options, without affecting the other overrides on that site (see below).
@@ -67,7 +67,7 @@ Every override has its own scope and optional exceptions. Changing them never mo
 
 1. Click **Edit scope** on the override row.
 2. Edit **Scope** using any site-rule pattern: a domain (`example.com`), subdomain (`docs.example.com`), path (`example.com/docs/*`), query (`example.com?tab=code`), or hash (`example.com/#setup`).
-3. Optionally add **Except** values, comma-separated: paths (`/admin/*`), subdomains (`sub.example.com`), queries (`?tab=docs`), or hashes (`#setup`).
+3. Optionally add **Except** values. Type one and press `Enter` or comma to add it as a chip (pasted comma-separated lists split into chips), or click `×` to remove it. Values can be paths (`/admin/*`), subdomains (`sub.example.com`), wildcard subdomains (`*.example.com`), queries (`?tab=docs`), or hashes (`#setup`).
 4. Press **Save scope**. Only that selector moves to the new scope and gets the new exceptions; `Enter` saves and `Escape` or **Cancel** closes the editor.
 
 - If the new scope already has an override with the same selector, or is otherwise invalid or full, the editor keeps the values and shows the error inline.
@@ -82,7 +82,7 @@ At the top of **Options → Library** (below the Add site form), expand **“Add
 
 - **Site origin or pattern** — for example `https://example.com`, `docs.example.com`, or `example.com/docs/*`;
 - **CSS selector** — a normal selector or a deep shadow selector like `host >>> inner`;
-- **Except (optional)** — comma-separated paths, subdomains, queries, or hashes where this override should not apply;
+- **Except (optional)** — paths, subdomains, queries, or hashes where this override should not apply. Type one and press `Enter` or comma to add each as a chip (or paste a comma-separated list); click `×` to remove one;
 - **Action** — `Invert`, `Keep original`, or `High contrast`.
 
 Press **Add override**. Manual overrides use the same storage and management rows as picked overrides.

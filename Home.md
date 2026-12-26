@@ -20,7 +20,7 @@ The first time you use a site, the popup shows a toggle for that site. Once enab
 | --- | --- |
 | [Installation](Installation) | Install, pin the toolbar icon, update, and understand permissions |
 | [Popup Guide](Popup-Guide) | Every control in the popup explained |
-| [Site Rules and Folders](Site-Rules-and-Folders) | URL patterns, excludes, folders, tags, List/Cards layouts, drag-and-drop |
+| [Site Rules and Folders](Site-Rules-and-Folders) | URL patterns, Include patterns for one rule, excludes, folders, tags, List/Cards layouts, drag-and-drop |
 | [Modes and Clarity](Modes-and-Clarity) | Dynamic vs. Invert vs. Light, skip-if-themed, contrast guard, slider, Smart Icons |
 | [Element Picker and Overrides](Element-Picker-and-Overrides) | Fix individual elements, nested Shadow DOM selectors, manage overrides |
 | [Problems and Updates](Problems-and-Updates) | Read the Problems log, what Info entries mean, optional update checks |
@@ -36,7 +36,7 @@ The first time you use a site, the popup shows a toggle for that site. Once enab
 - **Skip if already dark / light** leaves pages that already match the target theme unchanged. Turn it off (or untick **Leave the page unchanged if it already has this theme** in the site editor) to always apply the theme.
 - **Clarity** is the contrast guard. **AAA** targets 7:1 for normal text (4.5:1 large), **AA** targets 4.5:1 (3:1 large), and the slider lets you set any target from 3:1 to 18:1. Configure it globally in **Options → Settings**, or per site in the popup / site editor. It never lowers existing contrast.
 - **Element overrides** fix specific elements: **Invert** for dark monochrome icons/canvases, **Keep original** for logos/photos/color swatches, or **High contrast** for hard-to-read text. Each override can have its own scope pattern and exceptions.
-- **Site rules** can match a domain, subdomain wildcard (`*.example.com`), path (`/docs/*`), query string (`?tab=code`), or `#hash`, and can exclude specific paths or subdomains.
+- **Site rules** can match a domain, subdomain wildcard (`*.example.com`), path (`/docs/*`), query string (`?tab=code`), or `#hash`, include additional patterns or subdomains in the same rule, and exclude specific paths or subdomains. Library cards hide a leading `https://` for compact display while stored values, edit fields, exports, and copied text keep the full URL.
 
 ## Need help?
 
