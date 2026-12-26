@@ -58,8 +58,8 @@ The contrast guard finds text, links, and inputs that would be hard to read afte
 
 ### Setting Clarity
 
-- **Global default:** Options → Settings → **Contrast guard** (`WCAG AAA`, `WCAG AA`, or `Off`).
-- **Per site:** popup **Clarity** buttons or slider, or the site editor's **Clarity** dropdown and slider. A per-site value overrides the global default; click **Reset** in the popup to go back to the global default.
+- **Global default:** Options → Settings → **Contrast guard**. Pick **Off**, **AA**, or **AAA**, or drag the slider from **3:1** to **18:1** for a custom ratio. The readout shows the active target (for example `7.0:1 · AAA`), and the slider marks the AA and AAA positions.
+- **Per site:** popup **Clarity** buttons or slider, or the site editor's **Clarity for this site** control — the same **Global / Off / AA / AAA** presets, slider, readout, and AA/AAA marks as Settings. **Global** inherits the Settings value; dragging the slider saves a custom ratio. A per-site value overrides the global default; click **Reset** in the popup to go back to the global default.
 - **Per element:** choose **High contrast** in the [element picker](Element-Picker-and-Overrides).
 
 ## Smart icon inversion (experimental)

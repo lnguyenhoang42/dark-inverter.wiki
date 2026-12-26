@@ -33,17 +33,18 @@ Selectors are limited to 512 characters. If the picker cannot build a unique sel
 
 ## Where overrides are saved
 
-Overrides are stored **per page origin** (for example `https://example.com`), not per rule pattern. A saved site rule still decides whether the page is themed at all.
+Overrides are stored under a **scope** key — by default the page origin (for example `https://example.com`), not a saved site-rule pattern. A saved site rule still decides whether the page is themed at all.
 
 - If a saved site rule covers that origin, the overrides appear under that site card in **Options → Library**.
 - If no saved site covers it (for example you deleted the site rule, or only picked on a new origin), the overrides stay under **Unmatched overrides** in the rail and in **Options → Problems**, so they are not lost. From there you can **Add as site** / **Add as sites**, open the origin, or remove them.
 - Deleting a site rule never deletes its overrides; they move to **Unmatched overrides**.
+- Each override can be given its own scope pattern and exceptions in Options, without affecting the other overrides on that site (see below).
 
 ## Managing overrides in Options
 
 Each site card with overrides has an expandable control:
 
-- In **List** layout it shows `▶ N overrides` (plus `N not working` when any fail to match) and starts collapsed.
+- In **List** layout it shows a compact **View N overrides** pill (plus `N not working` when any fail to match) and starts collapsed; clicking it switches to **Hide N overrides** when open.
 - In **Cards** layout it shows `▶ N element overrides` and starts expanded.
 
 Each override row contains:
@@ -54,17 +55,34 @@ Each override row contains:
   - `! Not found` — was not found on the last check. A note explains how to re-pick or remove it.
   - `Not checked` — the override is turned off, or the site has not been opened since the override was saved.
 - **Action** — `Invert`, `Keep original`, or `High contrast`.
+- **Edit scope** — opens inline **Scope** and **Except (optional)** fields for that override only.
 - **Enable switch** — turn the override off without deleting it. Turned-off overrides show a note and do not count as not found.
 - **Remove** — deletes that override.
 
-For each origin group under a site, **Copy diagnostic log** builds a report from an open tab on that site and copies it. It is available from the group header (and from Problems cards as **Copy details**).
+Rows are grouped under their scope heading (`Saved for this site`, or `Saved for <scope pattern>` when the override uses a different scope).
+
+### Per-override scope and exceptions
+
+Every override has its own scope and optional exceptions. Changing them never moves, edits, or removes the other overrides on the site.
+
+1. Click **Edit scope** on the override row.
+2. Edit **Scope** using any site-rule pattern: a domain (`example.com`), subdomain (`docs.example.com`), path (`example.com/docs/*`), query (`example.com?tab=code`), or hash (`example.com/#setup`).
+3. Optionally add **Except** values, comma-separated: paths (`/admin/*`), subdomains (`sub.example.com`), queries (`?tab=docs`), or hashes (`#setup`).
+4. Press **Save scope**. Only that selector moves to the new scope and gets the new exceptions; `Enter` saves and `Escape` or **Cancel** closes the editor.
+
+- If the new scope already has an override with the same selector, or is otherwise invalid or full, the editor keeps the values and shows the error inline.
+- An override with exceptions lists them on its row as **Does not apply on: …**. Matching pages skip that override while other overrides on the same site still apply.
+- A moved override appears under the site card whose saved rule covers its new scope, or under **Unmatched overrides** if no saved rule covers it.
+
+For each scope group under a site, **Copy diagnostic log** builds a report from an open tab on that site and copies it. It is available from the group header (and from Problems cards as **Copy details**).
 
 ## Adding an override by hand
 
-At the bottom of **Options → Library**, expand **“Add an element override by hand”** and fill in:
+At the top of **Options → Library** (below the Add site form), expand **“Add an element override by hand”** and fill in:
 
-- **Site origin or pattern** — for example `https://example.com` or `example.com`;
+- **Site origin or pattern** — for example `https://example.com`, `docs.example.com`, or `example.com/docs/*`;
 - **CSS selector** — a normal selector or a deep shadow selector like `host >>> inner`;
+- **Except (optional)** — comma-separated paths, subdomains, queries, or hashes where this override should not apply;
 - **Action** — `Invert`, `Keep original`, or `High contrast`.
 
 Press **Add override**. Manual overrides use the same storage and management rows as picked overrides.

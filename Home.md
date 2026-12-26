@@ -34,8 +34,8 @@ The first time you use a site, the popup shows a toggle for that site. Once enab
 - **Invert mode** applies a classic `invert(100%) hue-rotate(180deg)` filter with protections for media and video players. Use it when Dynamic mode cannot reach a canvas or unusual UI.
 - **Light mode** turns a site that is already dark into a light theme.
 - **Skip if already dark / light** leaves pages that already match the target theme unchanged. Turn it off (or untick **Leave the page unchanged if it already has this theme** in the site editor) to always apply the theme.
-- **Clarity** is the contrast guard. **AAA** targets 7:1 for normal text (4.5:1 large), **AA** targets 4.5:1 (3:1 large), and the slider lets you set any target from 3:1 to 18:1. It never lowers existing contrast.
-- **Element overrides** fix specific elements: **Invert** for dark monochrome icons/canvases, **Keep original** for logos/photos/color swatches, or **High contrast** for hard-to-read text.
+- **Clarity** is the contrast guard. **AAA** targets 7:1 for normal text (4.5:1 large), **AA** targets 4.5:1 (3:1 large), and the slider lets you set any target from 3:1 to 18:1. Configure it globally in **Options → Settings**, or per site in the popup / site editor. It never lowers existing contrast.
+- **Element overrides** fix specific elements: **Invert** for dark monochrome icons/canvases, **Keep original** for logos/photos/color swatches, or **High contrast** for hard-to-read text. Each override can have its own scope pattern and exceptions.
 - **Site rules** can match a domain, subdomain wildcard (`*.example.com`), path (`/docs/*`), query string (`?tab=code`), or `#hash`, and can exclude specific paths or subdomains.
 
 ## Need help?

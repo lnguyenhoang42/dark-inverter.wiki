@@ -18,7 +18,7 @@ Everything you save for a site lives in **Options → Library**. Open Options fr
 - **List / Cards** — switches the site list layout. **List** (default) is compact, one row per site; **Cards** gives more room to tags and overrides. Your choice is remembered.
 - **Add site** — the form at the top adds a new site rule.
 - **Tag chips** — filter the visible sites by tag. The **All** chip clears the filter.
-- **Add an element override by hand** — collapsible form at the bottom for adding an override without using the picker.
+- **Add an element override by hand** — collapsible form above the site list for adding an override without using the picker.
 
 ## Adding a site rule
 
@@ -52,7 +52,7 @@ Fill in the form and press **Add site**:
 Click **Edit** on a site card (or click **Open** to visit the site, **Move…** to change folder, **Delete** to remove the rule). The editor lets you change:
 
 - pattern, tags, folder, mode, and excludes;
-- **Clarity** — **Global default**, **Off**, **AA**, **AAA**, or **Custom ratio** with the slider;
+- **Clarity for this site** — **Global** (use the Settings default), **Off**, **AA**, **AAA**, or drag the slider for a custom ratio. It uses the same segmented presets, slider, readout, and AA/AAA marks as Settings → Contrast guard;
 - **Leave the page unchanged if it already has this theme** (equivalent to the popup's **Skip if already dark/light** toggle).
 
 Deleting a site keeps its element overrides under **Unmatched overrides** so they are not silently lost. The **Clear all sites** button (with a confirmation step) removes every saved site.
@@ -69,4 +69,4 @@ Site-level changes record a `changedAt` time used by **Recently changed**.
 
 ## Site cards at a glance
 
-Each card shows the site pattern, mode badge, per-site clarity badge (if set), **Always apply** badge when skipping is off, problem badges (`! N problems`), and a status dot. Its actions are **Open**, **Edit**, **Move…**, and **Delete**. The switch on the card is **Skip if already themed**: on means leave pages unchanged when they already match the target theme; off forces the theme and shows **Always apply**. If the site has overrides, a collapsible control shows how many are saved and how many are not working; expand it to manage them. See [Element Picker and Overrides](Element-Picker-and-Overrides).
+Each card shows the site pattern, mode badge, per-site clarity badge (if set), **Always apply** badge when skipping is off, problem badges (`! N problems`), and a status dot. Its actions are **Open**, **Edit**, **Move…**, and **Delete**. The switch on the card is **Skip if already themed** (its knob carries a skip icon): on means leave pages unchanged when they already match the target theme; off forces the theme and shows **Always apply**. If the site has overrides, a collapsible pill shows the count (`View N overrides` / `Hide N overrides` in List layout) and how many are not working; expand it to manage them. See [Element Picker and Overrides](Element-Picker-and-Overrides).
